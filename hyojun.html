@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>管理画面フォント比較モック（標準フォント版）</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --panel-bg: #ffffff;
+      --border: #e0e0e6;
+      --border-soft: #ececf2;
+      --text-main: #222222;
+      --text-muted: #666666;
+      --accent: #2563eb;
+      --accent-soft: #e0ecff;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: radial-gradient(circle at top left, #f9fafb 0, #e5e7eb 40%, #f9fafb 100%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Yu Gothic UI", "Yu Gothic", "Hiragino Sans",
+        "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      color: var(--text-main);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .page-description {
+      margin: 0 0 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(120deg, #f9fafb, #eef2ff);
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+
+    .panel-font-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .panel-body {
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, #2563eb, #4f46e5, #06b6d4, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fafb;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
+    }
+
+    .dashboard-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-title-main {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dashboard-title-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .dashboard-nav {
+      display: flex;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #f9fafb;
+      white-space: nowrap;
+    }
+
+    .nav-pill--active {
+      border-color: rgba(37, 99, 235, 0.35);
+      background: var(--accent-soft);
+      color: #1d4ed8;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .kpi {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      padding: 8px;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .kpi-meta {
+      font-size: 10px;
+      color: #16a34a;
+    }
+
+    .kpi-meta.negative {
+      color: #dc2626;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .section-caption {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .field-input {
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+      background: #ffffff;
+    }
+
+    .button-primary {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 11px;
+      font-weight: 500;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #f9fafb;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .button-primary:hover {
+      opacity: 0.95;
+    }
+
+    .button-ghost {
+      padding: 4px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      font-size: 10px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .table {
+      margin-top: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      background: #fcfcff;
+    }
+
+    .table-header,
+    .table-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.9fr;
+      font-size: 10px;
+      align-items: center;
+    }
+
+    .table-header {
+      background: #eef2ff;
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    .table-cell {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .table-row:last-child .table-cell {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      background: #ecfdf3;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge.warn {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .footer-note {
+      margin-top: 5px;
+      font-size: 9px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* ========= 標準フォント構成ごとのクラス ========= */
+
+    /* A: 中立（system-uiベース / クロスプラットフォーム） */
+    .font-a-neutral {
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Yu Gothic UI",
+        "Yu Gothic",
+        "Hiragino Sans",
+        "Hiragino Kaku Gothic ProN",
+        "Meiryo",
+        sans-serif;
+    }
+
+    /* B: Windows寄り（游ゴ UI / Segoe UI 優先） */
+    .font-b-win {
+      font-family:
+        "Yu Gothic UI",
+        "Yu Gothic",
+        "Segoe UI",
+        "Meiryo",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    }
+
+    /* C: Mac寄り（SF Pro + ヒラギノ 優先） */
+    .font-c-mac {
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Text",
+        "SF Pro Display",
+        "Hiragino Sans",
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        "Yu Gothic UI",
+        "Meiryo",
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+    }
+
+    /* D: 読みやすさ重視（メイリオ優先・やや太め） */
+    .font-d-readable {
+      font-family:
+        "Meiryo",
+        "Yu Gothic",
+        "Yu Gothic UI",
+        "Hiragino Kaku Gothic ProN",
+        "Hiragino Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>管理画面フォント比較モック（標準フォント構成）</h1>
+  <p class="page-description">
+    Webフォントを使わず、OS標準フォントのみで4パターンのフォント構成を比較します。<br />
+    各パネルは同一レイアウト（ダッシュボードUI）で、英字＋日本語が混在するケースを想定しています。
+  </p>
+
+  <div class="grid">
+    <!-- A: Neutral / system-ui ベース -->
+    <section class="panel font-a-neutral">
+      <header class="panel-header">
+        <div>
+          <div class="panel-title">FONT A</div>
+          <div class="panel-font-name">Neutral / system-ui ベース</div>
+        </div>
+        <button class="button-ghost">クロスプラットフォーム</button>
+      </header>
+      <div class="panel-body">
+        <div class="dashboard-header">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="logo-mark">A</div>
+            <div class="dashboard-title">
+              <span class="dashboard-title-main">ダッシュボード / Dashboard</span>
+              <span class="dashboard-title-sub">Mac / Windows / モバイルでの中庸な構成。</span>
+            </div>
+          </div>
+          <nav class="dashboard-nav">
+            <span class="nav-pill nav-pill--active">Overview</span>
+            <span class="nav-pill">ユーザー</span>
+            <span class="nav-pill">レポート</span>
+          </nav>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">本日の売上 / Revenue</div>
+            <div class="kpi-value">¥1,280,000</div>
+            <div class="kpi-meta">+12.4% vs 昨日</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">アクティブユーザー</div>
+            <div class="kpi-value">3,942</div>
+            <div class="kpi-meta">+3.2% this week</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">エラー率</div>
+            <div class="kpi-value">0.27%</div>
+            <div class="kpi-meta negative">+0.05pt</div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <div>
+            <div class="section-title">ユーザー一覧 / Users</div>
+            <div class="section-caption">直近ログインしたアカウントのサマリーです。</div>
+          </div>
+          <button class="button-primary">CSVエクスポート</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="field">
+            <label class="field-label">キーワード検索</label>
+            <input class="field-input" placeholder="名前・メール・IDで検索" />
+          </div>
+          <div class="field">
+            <label class="field-label">ステータス</label>
+            <input class="field-input" value="Active / Inactive" />
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="table-header">
+            <div class="table-cell">ユーザー / User</div>
+            <div class="table-cell">プラン / Plan</div>
+            <div class="table-cell">状態 / Status</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">山田 太郎 &lt;taro@example.com&gt;</div>
+            <div class="table-cell">Pro (月額)</div>
+            <div class="table-cell"><span class="badge">Active</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Suzuki Hanako &lt;hanako@example.com&gt;</div>
+            <div class="table-cell">Free</div>
+            <div class="table-cell"><span class="badge warn">要確認</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">株式会社テスト &lt;corp@example.com&gt;</div>
+            <div class="table-cell">Enterprise</div>
+            <div class="table-cell"><span class="badge">Active</span></div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>OSごとの差異を平均化したい場合のベース案。</span>
+          <span>12〜13pxのテーブル文字の見え方を確認。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- B: Windows 寄り -->
+    <section class="panel font-b-win">
+      <header class="panel-header">
+        <div>
+          <div class="panel-title">FONT B</div>
+          <div class="panel-font-name">Windows 寄り（游ゴ UI / Segoe UI）</div>
+        </div>
+        <button class="button-ghost">Windows ユーザー多め想定</button>
+      </header>
+      <div class="panel-body">
+        <div class="dashboard-header">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="logo-mark">B</div>
+            <div class="dashboard-title">
+              <span class="dashboard-title-main">ダッシュボード / Dashboard</span>
+              <span class="dashboard-title-sub">
+                Windows10+ の游ゴシック UI を前提にした構成。
+              </span>
+            </div>
+          </div>
+          <nav class="dashboard-nav">
+            <span class="nav-pill nav-pill--active">Overview</span>
+            <span class="nav-pill">Projects</span>
+            <span class="nav-pill">Settings</span>
+          </nav>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">本日のタスク完了数</div>
+            <div class="kpi-value">128</div>
+            <div class="kpi-meta">+18.2% vs last week</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">平均レスポンス時間</div>
+            <div class="kpi-value">243ms</div>
+            <div class="kpi-meta negative">+17ms</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">サーバーステータス</div>
+            <div class="kpi-value">99.97%</div>
+            <div class="kpi-meta">uptime (30d)</div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <div>
+            <div class="section-title">アクティビティログ</div>
+            <div class="section-caption">操作履歴など英数字多めの画面を想定。</div>
+          </div>
+          <button class="button-primary">詳細ログを見る</button>
+        </div>
+
+        <div class="table">
+          <div class="table-header">
+            <div class="table-cell">イベント / Event</div>
+            <div class="table-cell">ユーザー</div>
+            <div class="table-cell">結果</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">LOGIN_SUCCESS / tenant-01</div>
+            <div class="table-cell">admin@sample.co.jp</div>
+            <div class="table-cell"><span class="badge">200 OK</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">JOB_FAILED#batch-042</div>
+            <div class="table-cell">system@worker</div>
+            <div class="table-cell"><span class="badge warn">500 ERROR</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">EXPORT_CSV / report-2025-12</div>
+            <div class="table-cell">ops@example.com</div>
+            <div class="table-cell"><span class="badge">Completed</span></div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>Windows 環境の游ゴシック UI 想定でのトーン。</span>
+          <span>英字IDと日本語テキストのバランスを見る。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- C: Mac 寄り -->
+    <section class="panel font-c-mac">
+      <header class="panel-header">
+        <div>
+          <div class="panel-title">FONT C</div>
+          <div class="panel-font-name">Mac 寄り（SF Pro + ヒラギノ）</div>
+        </div>
+        <button class="button-ghost">社内Mac比率高め</button>
+      </header>
+      <div class="panel-body">
+        <div class="dashboard-header">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="logo-mark">C</div>
+            <div class="dashboard-title">
+              <span class="dashboard-title-main">ダッシュボード / Dashboard</span>
+              <span class="dashboard-title-sub">
+                Mac / iOS の SF Pro + ヒラギノ 前提の見え方。
+              </span>
+            </div>
+          </div>
+          <nav class="dashboard-nav">
+            <span class="nav-pill nav-pill--active">Home</span>
+            <span class="nav-pill">Analytics</span>
+            <span class="nav-pill">Team</span>
+          </nav>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">Monthly Recurring Revenue</div>
+            <div class="kpi-value">$42,980</div>
+            <div class="kpi-meta">+9.8% MoM</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">解約率 / Churn</div>
+            <div class="kpi-value">2.1%</div>
+            <div class="kpi-meta negative">+0.3pt</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Trial to Paid</div>
+            <div class="kpi-value">38.7%</div>
+            <div class="kpi-meta">Conversion</div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <div>
+            <div class="section-title">プラン別ユーザー数 / Plans</div>
+            <div class="section-caption">
+              Notion / Figma などに近いトーンを想定したブロック。
+            </div>
+          </div>
+          <button class="button-primary">Upgrade flow</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="field">
+            <label class="field-label">Segment</label>
+            <input class="field-input" value="All customers" />
+          </div>
+          <div class="field">
+            <label class="field-label">期間 / Period</label>
+            <input class="field-input" value="Last 30 days" />
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="table-header">
+            <div class="table-cell">Plan</div>
+            <div class="table-cell">Users</div>
+            <div class="table-cell">ARPU</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Starter（スターター）</div>
+            <div class="table-cell">1,284</div>
+            <div class="table-cell">¥1,280</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Growth（グロース）</div>
+            <div class="table-cell">842</div>
+            <div class="table-cell">¥4,980</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">Enterprise（エンタープライズ）</div>
+            <div class="table-cell">47</div>
+            <div class="table-cell">Custom</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>Mac / iOS 前提での「英字＋日本語」の馴染み方を確認。</span>
+          <span>欧文多めUIのときに日本語が浮かないかを見る。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- D: 読みやすさ重視（メイリオ優先） -->
+    <section class="panel font-d-readable">
+      <header class="panel-header">
+        <div>
+          <div class="panel-title">FONT D</div>
+          <div class="panel-font-name">Readable（メイリオ優先）</div>
+        </div>
+        <button class="button-ghost">可読性重視</button>
+      </header>
+      <div class="panel-body">
+        <div class="dashboard-header">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="logo-mark">D</div>
+            <div class="dashboard-title">
+              <span class="dashboard-title-main">ダッシュボード / Dashboard</span>
+              <span class="dashboard-title-sub">
+                太めの日本語で視認性を優先した構成。年齢層高め想定など。
+              </span>
+            </div>
+          </div>
+          <nav class="dashboard-nav">
+            <span class="nav-pill nav-pill--active">概要</span>
+            <span class="nav-pill">システム</span>
+            <span class="nav-pill">権限</span>
+          </nav>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-label">同時接続セッション</div>
+            <div class="kpi-value">212</div>
+            <div class="kpi-meta">Peak: 347</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">APIリクエスト / min</div>
+            <div class="kpi-value">8.2k</div>
+            <div class="kpi-meta">平均値（5分移動）</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">キュー待ちジョブ</div>
+            <div class="kpi-value">37</div>
+            <div class="kpi-meta negative">閾値超過</div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <div>
+            <div class="section-title">管理者アカウント</div>
+            <div class="section-caption">
+              日本語名・英字名・記号入りメールアドレスの揃い方を確認。
+            </div>
+          </div>
+          <button class="button-primary">新規作成</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="field">
+            <label class="field-label">表示件数</label>
+            <input class="field-input" value="25 / page" />
+          </div>
+          <div class="field">
+            <label class="field-label">ロール / Role</label>
+            <input class="field-input" value="Admin, Owner" />
+          </div>
+        </div>
+
+        <div class="table">
+          <div class="table-header">
+            <div class="table-cell">アカウント</div>
+            <div class="table-cell">ロール</div>
+            <div class="table-cell">状態</div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">管理 太郎 / admin+001@example.co.jp</div>
+            <div class="table-cell">Owner</div>
+            <div class="table-cell"><span class="badge">有効</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">System Bot / no-reply@system.local</div>
+            <div class="table-cell">System</div>
+            <div class="table-cell"><span class="badge">自動</span></div>
+          </div>
+          <div class="table-row">
+            <div class="table-cell">田中 花子 / hanako.t+ops@example.com</div>
+            <div class="table-cell">Admin</div>
+            <div class="table-cell"><span class="badge warn">ロック中</span></div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>小さめの文字でも日本語が潰れにくいか確認。</span>
+          <span>可読性優先かつ英字とのギャップ許容ラインを検討。</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
